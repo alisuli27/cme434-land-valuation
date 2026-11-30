@@ -1,0 +1,108 @@
+{
+  "date": "2026-11-30",
+  "source": "OpenStreetMap via Overpass (osmnx)",
+  "license": "ODbL, (c) OpenStreetMap contributors",
+  "layers": {
+    "main_roads": {
+      "tags": {
+        "highway": [
+          "motorway",
+          "motorway_link",
+          "trunk",
+          "trunk_link",
+          "primary",
+          "primary_link",
+          "secondary"
+        ]
+      },
+      "features": 1604
+    },
+    "rail_stations": {
+      "tags": {
+        "railway": [
+          "station",
+          "halt",
+          "tram_stop"
+        ],
+        "station": [
+          "subway",
+          "light_rail"
+        ]
+      },
+      "features": 50
+    },
+    "bus_stops": {
+      "tags": {
+        "highway": [
+          "bus_stop"
+        ],
+        "amenity": [
+          "bus_station"
+        ]
+      },
+      "features": 633
+    },
+    "schools": {
+      "tags": {
+        "amenity": [
+          "school",
+          "kindergarten",
+          "college",
+          "university"
+        ]
+      },
+      "features": 155
+    },
+    "hospitals": {
+      "tags": {
+        "amenity": [
+          "hospital",
+          "clinic"
+        ]
+      },
+      "features": 49
+    },
+    "parks": {
+      "tags": {
+        "leisure": [
+          "park",
+          "garden",
+          "playground"
+        ]
+      },
+      "features": 664
+    },
+    "water": {
+      "tags": {
+        "natural": [
+          "water",
+          "coastline"
+        ],
+        "waterway": [
+          "river"
+        ]
+      },
+      "features": 217
+    },
+    "industry": {
+      "tags": {
+        "landuse": [
+          "industrial"
+        ]
+      },
+      "features": 145
+    },
+    "mahalle": {
+      "tags": {
+        "boundary": [
+          "administrative"
+        ],
+        "admin_level": [
+          "8",
+          "10"
+        ]
+      },
+      "features": 59
+    }
+  }
+}
