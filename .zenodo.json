@@ -1,0 +1,15 @@
+{
+  "title": "A GIS and ML-Based Land Parcel Valuation System for Decision Support (Kartepe, Kocaeli)",
+  "upload_type": "software",
+  "description": "<p>Open-source GIS and machine-learning system that estimates land value (TL/m&sup2;) and a land price index for Kartepe (Kocaeli, T&uuml;rkiye) from manually collected 'Sat&#305;l&#305;k Arsa' listings, Google Earth Engine remote-sensing features and OpenStreetMap accessibility features, with a hosted web GIS decision-support application.</p><p>Final project of CME434 Geographic Information Systems, Department of Computer Engineering, Karab&uuml;k University.</p><p><b>Supervisor: Dr. &Ouml;&#287;r. &Uuml;yesi Sohaib K. M. Abujayyab</b></p>",
+  "creators": [
+    {"name": "Suliman, Ali", "affiliation": "Karabük University"},
+    {"name": "Aldergham, Ahmed", "affiliation": "Karabük University"}
+  ],
+  "contributors": [
+    {"name": "Abujayyab, Sohaib K. M.", "affiliation": "Karabük University", "type": "Supervisor"}
+  ],
+  "keywords": ["GIS", "land valuation", "machine learning", "spatial cross-validation", "SHAP", "Kocaeli", "Kartepe", "web GIS", "decision support"],
+  "license": "MIT",
+  "notes": "Supervisor: Dr. Öğr. Üyesi Sohaib K. M. Abujayyab"
+}

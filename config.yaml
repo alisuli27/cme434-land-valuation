@@ -1,0 +1,187 @@
+# =====================================================================
+#  CME434 Final Project - central configuration
+#  Every script, notebook and the web application read this file.
+# =====================================================================
+
+project:
+  title: "A GIS and ML-Based Land Parcel Valuation System for Decision Support"
+  short_title: "Kartepe Land Value DSS"
+  course: "CME434 Geographic Information Systems, Karabük University"
+  department: "Department of Computer Engineering, Karabük University"
+  supervisor: "Dr. Öğr. Üyesi Sohaib K. M. Abujayyab"
+  members:
+    - name: "Ali Suliman"
+      student_no: "2310213505"
+    - name: "Ahmed Aldergham"
+      student_no: "2110213580"
+  # Fill these in after publishing (see docs/STEPS_AR.md)
+  github_url: ""
+  hosted_url: ""
+  zenodo_doi: ""
+
+study_area:
+  name: "Kartepe (Kocaeli), Türkiye"
+  il: "Kocaeli"
+  ilce: "Kartepe"
+  # Nominatim query used by scripts/01_download_osm.py to fetch the official boundary
+  osm_query: "Kartepe, Kocaeli, Türkiye"
+  # Fallback / GEE export region [min_lon, min_lat, max_lon, max_lat]
+  bbox: [29.92, 40.58, 30.26, 40.82]
+  # Extra margin (m) around the boundary when downloading OSM features, so that
+  # schools/hospitals just outside the district are still found.
+  osm_margin_m: 5000
+  # Listing collection window (state it in the report)
+  collection_start: "2026-10-20"
+  collection_end: "2026-12-15"
+
+# Projected CRS used for all distances, buffers and the prediction grid.
+# Kartepe lies at ~30.0-30.2 E, i.e. on the western edge of UTM zone 36N.
+crs: "EPSG:32636"
+
+paths:
+  # Can be overridden with the LANDVAL_DATA_DIR environment variable
+  # (the demo / tests use a separate folder so real data is never mixed with synthetic data).
+  data_dir: "data"
+
+# ---------------------------------------------------------------------
+#  Features (>= 15).  Rasters come from GEE exports (gee/02_export_features.js),
+#  vector layers come from OpenStreetMap (scripts/01_download_osm.py).
+#  Everything is stored locally, so the running app never calls GEE / Google APIs.
+# ---------------------------------------------------------------------
+features:
+  raster:
+    - name: ndvi
+      file: ndvi.tif
+      radius_m: 250
+      unit: "index (-1..1)"
+      source: "Sentinel-2 L2A (COPERNICUS/S2_SR_HARMONIZED), cloud-masked median, collection window"
+      resolution: "10 m native, exported at 30 m"
+    - name: ndbi
+      file: ndbi.tif
+      radius_m: 250
+      unit: "index (-1..1)"
+      source: "Sentinel-2 L2A (B11, B8), cloud-masked median, collection window"
+      resolution: "20 m native, exported at 30 m"
+    - name: mndwi
+      file: mndwi.tif
+      radius_m: 250
+      unit: "index (-1..1)"
+      source: "Sentinel-2 L2A (B3, B11), cloud-masked median, collection window"
+      resolution: "20 m native, exported at 30 m"
+    - name: night_lights
+      file: viirs.tif
+      radius_m: 500
+      unit: "nW/cm2/sr"
+      source: "VIIRS DNB monthly (NOAA/VIIRS/DNB/MONTHLY_V1/VCMSLCFG), 12-month median"
+      resolution: "~463 m"
+    - name: elevation
+      file: elevation.tif
+      radius_m: 0
+      unit: "m"
+      source: "Copernicus DEM GLO-30 (COPERNICUS/DEM/GLO30)"
+      resolution: "30 m"
+    - name: slope
+      file: slope.tif
+      radius_m: 90
+      unit: "degrees"
+      source: "Derived from Copernicus DEM GLO-30 (ee.Terrain.slope)"
+      resolution: "30 m"
+    - name: builtup_share
+      file: landcover.tif
+      class_value: 50
+      radius_m: 500
+      unit: "share (0-1)"
+      source: "ESA WorldCover v200 (2021), class 50 Built-up"
+      resolution: "10 m native, exported at 30 m (mode)"
+    - name: tree_share
+      file: landcover.tif
+      class_value: 10
+      radius_m: 500
+      unit: "share (0-1)"
+      source: "ESA WorldCover v200 (2021), class 10 Tree cover"
+      resolution: "10 m native, exported at 30 m (mode)"
+    - name: cropland_share
+      file: landcover.tif
+      class_value: 40
+      radius_m: 500
+      unit: "share (0-1)"
+      source: "ESA WorldCover v200 (2021), class 40 Cropland"
+      resolution: "10 m native, exported at 30 m (mode)"
+    - name: builtup_change
+      file: ghsl_built_change.tif
+      radius_m: 500
+      unit: "m2 built surface per 100 m cell (2020 minus 2000)"
+      source: "GHSL GHS-BUILT-S R2023A (JRC/GHSL/P2023A/GHS_BUILT_S), epochs 2000 and 2020"
+      resolution: "100 m"
+
+  distance:
+    - name: dist_district_centre
+      point: [30.0235, 40.7535]   # Kartepe Belediyesi - verify on the map before the final run
+      label: "Kartepe district centre (municipality)"
+      source: "Manually digitised point"
+    - name: dist_izmit_centre
+      point: [29.9406, 40.7656]   # İzmit clock tower / city centre
+      label: "İzmit (Kocaeli) city centre"
+      source: "Manually digitised point"
+    - name: dist_main_road
+      layer: main_roads
+      label: "Main road (motorway/trunk/primary/secondary)"
+    - name: dist_rail_station
+      layer: rail_stations
+      label: "Rail / metro / tram station"
+      scenario: true
+    - name: dist_bus_stop
+      layer: bus_stops
+      label: "Bus stop / bus station"
+      scenario: true
+    - name: dist_school
+      layer: schools
+      label: "School / kindergarten"
+      scenario: true
+    - name: dist_hospital
+      layer: hospitals
+      label: "Hospital / clinic"
+      scenario: true
+    - name: dist_park
+      layer: parks
+      label: "Park / garden / playground"
+      scenario: true
+    - name: dist_water
+      layer: water
+      label: "Water body / coastline / river (Sapanca lake, İzmit gulf)"
+    - name: dist_industry
+      layer: industry
+      label: "Industrial land use"
+
+# OpenStreetMap tags per vector layer (osmnx features_from_polygon)
+osm_layers:
+  main_roads: {highway: [motorway, motorway_link, trunk, trunk_link, primary, primary_link, secondary]}
+  rail_stations: {railway: [station, halt, tram_stop], station: [subway, light_rail]}
+  bus_stops: {highway: [bus_stop], amenity: [bus_station]}
+  schools: {amenity: [school, kindergarten, college, university]}
+  hospitals: {amenity: [hospital, clinic]}
+  parks: {leisure: [park, garden, playground]}
+  water: {natural: [water, coastline], waterway: [river]}
+  industry: {landuse: [industrial]}
+  mahalle: {boundary: [administrative], admin_level: ["8", "10"]}
+
+# Parcel used for the land-value map (the grid has no listing attributes,
+# so a "typical" parcel is evaluated at every cell). null = median of the training data.
+reference_parcel:
+  imar_durumu: "konut"
+  tapu_durumu: "mustakil"
+  kimden: "emlak"
+  m2: null
+  emsal: null
+  gabari: null
+
+modeling:
+  target: unit_tl_m2
+  log_target: true
+  block_size_m: 1500        # spatial CV block size
+  n_folds: 5
+  random_state: 42
+  fair_band: 0.15           # +-15 % => underpriced / fair / overpriced
+
+grid:
+  resolution_m: 30

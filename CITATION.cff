@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "A GIS and ML-Based Land Parcel Valuation System for Decision Support (Kartepe, Kocaeli)"
+authors:
+  - family-names: Suliman
+    given-names: Ali
+    affiliation: Karabük University
+  - family-names: Aldergham
+    given-names: Ahmed
+    affiliation: Karabük University
+contact:
+  - family-names: Abujayyab
+    given-names: Sohaib K. M.
+    affiliation: "Karabük University (Supervisor: Dr. Öğr. Üyesi Sohaib K. M. Abujayyab)"
+license: MIT
+version: 1.0.0
+date-released: 2026-12-20
+keywords: [GIS, land valuation, machine learning, web GIS]

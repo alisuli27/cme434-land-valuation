@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# synthetic test data - never publish
+demo_data/
+# PRIVATE: raw listings with İlan No / URL (report appendix only)
+data/raw/
+data/private/
+data/uploads/
+data/.osm_cache/
+data/vector/*_backup_*.gpkg
+report/private/
