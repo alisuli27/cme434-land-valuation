@@ -116,9 +116,9 @@ features:
 
   distance:
     - name: dist_district_centre
-      point: [30.0235, 40.7535]   # Kartepe Belediyesi - verify on the map before the final run
+      point: [30.02926, 40.73516]   # T.C. Kartepe Belediyesi (OSM amenity=townhall)
       label: "Kartepe district centre (municipality)"
-      source: "Manually digitised point"
+      source: "OpenStreetMap amenity=townhall 'T.C. Kartepe Belediyesi' (retrieved 2026-12-01)"
     - name: dist_izmit_centre
       point: [29.9406, 40.7656]   # İzmit clock tower / city centre
       label: "İzmit (Kocaeli) city centre"
