@@ -10,9 +10,9 @@ Deadline: **20 December 2026** · Last updated: 2026-12-01
 | Status | Count |
 |---|---|
 | Valid (complete, passes validation) | 118 |
-| Waiting for coordinates | 3 |
+| Waiting for coordinates | 0 |
 | Failing validation | 0 |
-| Excluded (ambiguous / unusable, kept in `excluded.csv`) | 31 |
+| Excluded (ambiguous / unusable, kept in `excluded.csv`) | 34 |
 | **Total reviewed** | **152** |
 
 İmar mix: konut 52, tarla 29, villa 20, sanayi 6, bag_bahce 4, ticari 3, ticari_konut 3, diger 1  
@@ -30,11 +30,13 @@ Those contain İlan No / URL / Ada / Parsel and are never committed; only counts
 
 **Coordinate method:** listings with Ada/Parsel → parcel centre from TKGM Parsel Sorgu
 (parselsorgu.tkgm.gov.tr, normal search interface, one parcel at a time, terms accepted 2026-12-01,
-non-commercial use; title-deed area checked against the listing m²). Listings without Ada/Parsel →
-location from the listing map. State this in the report.
+non-commercial use; title-deed area checked against the listing m²). A listing whose parcel cannot be
+located on TKGM (after trying the plain, "Ş." and neighbouring mahalle names) is excluded with the
+reason "no location found" (rule adopted 2026-12-01). State this in the report.
 
 **Exclusion rule:** a listing is excluded when the price basis is ambiguous (e.g. several parcels
-sold only together while the form shows one parcel's m²). Excluded listings are kept with a reason.
+sold only together while the form shows one parcel's m²), when it is a partial share, includes a
+building, has no title deed, or cannot be located. Excluded listings are kept with a reason.
 
 ## ✅ Done
 
