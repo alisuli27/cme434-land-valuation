@@ -3,24 +3,24 @@
 Deadline: **20 December 2026** · Last updated: 2026-12-01
 
 <!-- listings:start -->
-## Listings: 25 / 300
+## Listings: 33 / 300
 
-`█░░░░░░░░░░░░░░░░░░░` 8.3 %
+`██░░░░░░░░░░░░░░░░░░` 11.0 %
 
 | Status | Count |
 |---|---|
-| Valid (complete, passes validation) | 25 |
+| Valid (complete, passes validation) | 33 |
 | Waiting for coordinates | 1 |
 | Failing validation | 0 |
-| Excluded (ambiguous / unusable, kept in `excluded.csv`) | 3 |
-| **Total reviewed** | **29** |
+| Excluded (ambiguous / unusable, kept in `excluded.csv`) | 4 |
+| **Total reviewed** | **38** |
 
-İmar mix: konut 13, tarla 7, villa 4, sanayi 1  
-Mahalle covered: 13 · Listing dates: 16.11.2026 – 01.12.2026
+İmar mix: konut 17, tarla 8, villa 5, sanayi 2, bag_bahce 1  
+Mahalle covered: 16 · Listing dates: 16.11.2026 – 01.12.2026
 
 | Coordinate source (listings in the sheet) | Count |
 |---|---|
-| TKGM Parsel Sorgu (Ada/Parsel, area verified) | 25 |
+| TKGM Parsel Sorgu (Ada/Parsel, area verified) | 33 |
 | Listing map | 0 |
 <!-- listings:end -->
 
@@ -52,7 +52,7 @@ sold only together while the form shows one parcel's m²). Excluded listings are
 
 ## 🔄 In progress
 
-- [ ] Manual listing collection: **25 / 300** (paste listing text → extracted into the sheet)
+- [ ] Manual listing collection: **33 / 300** (paste listing text → extracted into the sheet)
 
 ## ⏳ Left
 
