@@ -67,6 +67,8 @@ def build_focal_rasters(cfg: dict, overwrite: bool = False, verbose: bool = True
             den = fftconvolve(valid.astype("float32"), k, mode="same")
             with np.errstate(invalid="ignore", divide="ignore"):
                 out = np.where(den > 0.5, num / np.maximum(den, 1e-6), np.nan).astype("float32")
+            if "class_value" in spec:  # FFT round-off can give tiny negatives / values just above 1
+                out = np.clip(out, 0.0, 1.0)
         prof.update(dtype="float32", nodata=np.nan, count=1, compress="deflate", predictor=3)
         with rasterio.open(dst, "w", **prof) as ds:
             ds.write(out, 1)
