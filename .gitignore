@@ -11,3 +11,5 @@ data/uploads/
 data/.osm_cache/
 data/vector/*_backup_*.gpkg
 report/private/
+# Streamlit secrets (e.g. CARTO_API_KEY)
+.streamlit/secrets.toml

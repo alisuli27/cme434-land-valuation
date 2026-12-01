@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import io
 import json
+import os
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -144,12 +145,32 @@ def raster_overlay(key: str, _values: np.ndarray, _grid_stamp: float, mode: str,
     return rgba, [[lat_bottom, lon_left], [lat_top, lon_right]]
 
 
+def carto_api_key() -> str | None:
+    """CARTO basemap key from env var CARTO_API_KEY or .streamlit/secrets.toml (never committed)."""
+    key = os.environ.get("CARTO_API_KEY")
+    if not key:
+        try:
+            key = st.secrets.get("CARTO_API_KEY")
+        except Exception:   # no secrets.toml present
+            key = None
+    return key or None
+
+
 def base_map(height_zoom: int = 11) -> folium.Map:
     b = get_boundary()
     c = b.geometry.iloc[0].centroid
     use_basemap = st.session_state.get("basemap", True)
-    m = folium.Map(location=[c.y, c.x], zoom_start=height_zoom, tiles="OpenStreetMap" if use_basemap else None,
-                   control_scale=True)
+    m = folium.Map(location=[c.y, c.x], zoom_start=height_zoom, tiles=None, control_scale=True)
+    if use_basemap:
+        key = carto_api_key()
+        if key:   # CARTO Positron: light basemap with Latin-script labels
+            folium.TileLayer(
+                tiles=f"https://{{s}}.basemaps.cartocdn.com/light_all/{{z}}/{{x}}/{{y}}{{r}}.png?key={key}",
+                attr='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors '
+                     '&copy; <a href="https://carto.com/attributions">CARTO</a>',
+                name="CARTO Positron", subdomains="abcd", max_zoom=20).add_to(m)
+        else:     # no key configured -> keyless OpenStreetMap tiles
+            folium.TileLayer("OpenStreetMap", name="OpenStreetMap").add_to(m)
     folium.GeoJson(b.__geo_interface__, name="Study area",
                    style_function=lambda _: {"color": "#222", "weight": 2, "fill": False}).add_to(m)
     return m
@@ -232,7 +253,7 @@ def footer():
     st.divider()
     st.caption(f"{pr['title']} — {members_line(cfg)} — Supervisor: {pr['supervisor']} — {pr['course']}. "
                f"{links}  Data: listings collected manually; OpenStreetMap © contributors (ODbL); "
-               f"Copernicus Sentinel-2, Copernicus DEM, ESA WorldCover, VIIRS, GHSL (via GEE, stored locally).")
+               f"{'basemap © CARTO (Positron); ' if carto_api_key() else ''}Copernicus Sentinel-2, Copernicus DEM, ESA WorldCover, VIIRS, GHSL (via GEE, stored locally).")
 
 
 # ============================================================================ sidebar
