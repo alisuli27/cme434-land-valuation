@@ -42,7 +42,10 @@ def section(private: Path) -> tuple[str, int]:
     else:
         n_valid = n_err = n_noxy = mah = 0
         imar, dates = {}, pd.Series(dtype="datetime64[ns]")
-    n_tkgm = len(checks)
+    tkgm_ids = set(checks["ilan_no"].astype(str)) if len(checks) else set()
+    used_ids = list(raw.loc[has_xy, "ilan_no"].astype(str)) if len(raw) else []
+    n_tkgm = sum(i in tkgm_ids for i in used_ids)
+    n_map = len(used_ids) - n_tkgm
     pct = 100 * n_valid / TARGET
     bar = "█" * int(pct // 5) + "░" * (20 - int(pct // 5))
     period = f"{dates.min():%d.%m.%Y} – {dates.max():%d.%m.%Y}" if dates.notna().any() else "–"
@@ -63,10 +66,10 @@ def section(private: Path) -> tuple[str, int]:
         f"İmar mix: {', '.join(f'{k} {v}' for k, v in sorted(imar.items(), key=lambda kv: -kv[1])) or '–'}  ",
         f"Mahalle covered: {mah} · Listing dates: {period}",
         "",
-        "| Coordinate source | Count |",
+        "| Coordinate source (listings in the sheet) | Count |",
         "|---|---|",
         f"| TKGM Parsel Sorgu (Ada/Parsel, area verified) | {n_tkgm} |",
-        f"| Listing map | {max(n_valid + len(excl) - n_tkgm, 0)} |",
+        f"| Listing map | {n_map} |",
         END,
     ]
     return "\n".join(lines), n_valid
