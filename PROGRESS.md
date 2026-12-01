@@ -49,6 +49,9 @@ sold only together while the form shows one parcel's m²). Excluded listings are
 - [x] README, data dictionary generator, `.zenodo.json`, `CITATION.cff`, MIT license, report template, Arabic step guide
 - [x] GitHub repo created (private): `alisuli27/cme434-land-valuation`, first 6 commits pushed
 - [x] Fixes: Sentinel-2 RGB covers the whole area; land-cover shares clamped to 0–1
+- [x] District-centre point corrected to the OSM location of Kartepe Belediyesi (was ~2 km off)
+- [x] Preliminary pipeline run on 46 real listings (2026-12-01): all 20 environmental features populated (no NaN),
+      Moran's I = 0.298 (p = 0.002), fast models R² ≈ 0.46 (XGBoost). Too few points yet — rerun at 300.
 
 ## 🔄 In progress
 
