@@ -8,14 +8,27 @@ Deadline: **20 December 2026** · Last updated: 2026-12-01
 
 | Status | Count |
 |---|---|
-| Collected (complete) | 0 |
-| Collected, coordinates missing | 1 |
+| Collected (complete) | 1 |
+| Collected, coordinates missing | 0 |
 | Rejected | 0 |
 | **Total in sheet** | **1** |
 
 The sheet is kept outside the repo (private: İlan No + URL) at
 `C:\Users\ahmad\Documents\cme434_listings\listings.csv`.
-Missing coordinates: 1 listing (to be located via TKGM Parsel Sorgu).
+Missing coordinates: none.
+
+**Coordinate method:** listings with Ada/Parsel → parcel centre from TKGM Parsel Sorgu
+(parselsorgu.tkgm.gov.tr, normal search interface, one parcel at a time, terms accepted 2026-12-01,
+non-commercial use; title-deed area checked against the listing m²). Listings without Ada/Parsel →
+location from the listing map. State this in the report.
+
+| Coordinate source | Count |
+|---|---|
+| TKGM Parsel Sorgu (Ada/Parsel, area verified) | 1 |
+| Listing map | 0 |
+
+(Per-listing verification with İlan No / Ada / Parsel is kept privately in
+`Documents\cme434_listings\coordinate_checks.csv`, never on GitHub.)
 
 ## ✅ Done
 
