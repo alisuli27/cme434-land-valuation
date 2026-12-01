@@ -23,11 +23,19 @@ var s2 = ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED')
   .filterDate(start, end)
   .filter(ee.Filter.lt('CLOUDY_PIXEL_PERCENTAGE', 20))
   .sort('CLOUDY_PIXEL_PERCENTAGE');
-var img = ee.Image(s2.first());
-var date = ee.Date(img.get('system:time_start')).format('YYYY-MM-dd');
+// least cloudy acquisition day, then mosaic ALL tiles of that day so the whole area is covered
+// (a single Sentinel-2 tile only covers part of the study area)
+var best = ee.Image(s2.first());
+var day = ee.Date(best.get('system:time_start')).update({hour: 0, minute: 0, second: 0});
+var sameDay = ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED').filterBounds(aoi)
+  .filterDate(day, day.advance(1, 'day'));
+var img = sameDay.mosaic().set('CLOUDY_PIXEL_PERCENTAGE', best.get('CLOUDY_PIXEL_PERCENTAGE'),
+                               'system:time_start', best.get('system:time_start'));
+var date = day.format('YYYY-MM-dd');
 
 print('Scenes found:', s2.size());
-print('Selected image ID:', img.id());
+print('Tiles mosaicked:', sameDay.aggregate_array('system:index'));
+print('Least cloudy tile:', best.id());
 print('Image date (state this in the report):', date);
 print('Cloud %:', img.get('CLOUDY_PIXEL_PERCENTAGE'));
 
