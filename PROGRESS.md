@@ -1,26 +1,26 @@
 # Project progress — CME434 Land Parcel Valuation (Kartepe, Kocaeli)
 
-Deadline: **20 December 2026** · Last updated: 2026-12-01
+Deadline: **20 December 2026** · Last updated: 2026-12-04
 
 <!-- listings:start -->
-## Listings: 118 / 300
+## Listings: 119 / 300
 
-`███████░░░░░░░░░░░░░` 39.3 %
+`███████░░░░░░░░░░░░░` 39.7 %
 
 | Status | Count |
 |---|---|
-| Valid (complete, passes validation) | 118 |
+| Valid (complete, passes validation) | 119 |
 | Waiting for coordinates | 0 |
 | Failing validation | 0 |
 | Excluded (ambiguous / unusable, kept in `excluded.csv`) | 34 |
-| **Total reviewed** | **152** |
+| **Total reviewed** | **153** |
 
-İmar mix: konut 52, tarla 29, villa 20, sanayi 6, bag_bahce 4, ticari 3, ticari_konut 3, diger 1  
+İmar mix: konut 52, tarla 30, villa 20, sanayi 6, bag_bahce 4, ticari 3, ticari_konut 3, diger 1  
 Mahalle covered: 30 · Listing dates: 16.11.2026 – 01.12.2026
 
 | Coordinate source (listings in the sheet) | Count |
 |---|---|
-| TKGM Parsel Sorgu (Ada/Parsel, area verified) | 118 |
+| TKGM Parsel Sorgu (Ada/Parsel, area verified) | 119 |
 | Listing map | 0 |
 <!-- listings:end -->
 
@@ -57,7 +57,7 @@ building, has no title deed, or cannot be located. Excluded listings are kept wi
 
 ## 🔄 In progress
 
-- [ ] Manual listing collection: **118 / 300** (paste listing text → extracted into the sheet)
+- [ ] Manual listing collection: **119 / 300** (paste listing text → extracted into the sheet)
 
 ## ⏳ Left
 
