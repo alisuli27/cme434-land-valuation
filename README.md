@@ -12,7 +12,7 @@
 
 🌐 **Hosted system:** <https://cme434-kartepe-land-value.streamlit.app>  
 💻 **GitHub:** <https://github.com/alisuli27/cme434-land-valuation>  
-📦 **Zenodo DOI:** _<add the DOI badge after the first release>_ <!-- [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX) -->
+📦 **Zenodo DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24874706.svg)](https://doi.org/10.5281/zenodo.24874706) (all versions; v1.0.0: [10.5281/zenodo.24874707](https://doi.org/10.5281/zenodo.24874707))
 
 > ⚠️ The results are guidance only and are **not an official appraisal** by a licensed valuation expert.
 
