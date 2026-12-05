@@ -15,8 +15,8 @@ project:
     - name: "Ahmed Aldergham"
       student_no: "2110213580"
   # Fill these in after publishing (see docs/STEPS_AR.md)
-  github_url: ""
-  hosted_url: ""
+  github_url: "https://github.com/alisuli27/cme434-land-valuation"
+  hosted_url: "https://cme434-kartepe-land-value.streamlit.app"
   zenodo_doi: ""
 
 study_area:

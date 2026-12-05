@@ -10,7 +10,8 @@
 
 **Supervisor: Dr. Öğr. Üyesi Sohaib K. M. Abujayyab**
 
-🌐 **Hosted system:** _<add the Streamlit Cloud URL>_  
+🌐 **Hosted system:** <https://cme434-kartepe-land-value.streamlit.app>  
+💻 **GitHub:** <https://github.com/alisuli27/cme434-land-valuation>  
 📦 **Zenodo DOI:** _<add the DOI badge after the first release>_ <!-- [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX) -->
 
 > ⚠️ The results are guidance only and are **not an official appraisal** by a licensed valuation expert.

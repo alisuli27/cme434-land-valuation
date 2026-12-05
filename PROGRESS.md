@@ -49,7 +49,9 @@ building, has no title deed, or cannot be located. Excluded listings are kept wi
 - [x] GEE: 8 feature rasters exported (ndvi, ndbi, mndwi, viirs, elevation, slope, landcover, ghsl_built_change), checked, stored in `data/rasters/`
 - [x] OSM: official Kartepe boundary + roads, rail stations, bus stops, schools, hospitals, parks, water, industry, 59 mahalle (downloaded 2026-11-30)
 - [x] README, data dictionary generator, `.zenodo.json`, `CITATION.cff`, MIT license, report template, Arabic step guide
-- [x] GitHub repo created (private): `alisuli27/cme434-land-valuation`, first 6 commits pushed
+- [x] GitHub repo **public**: <https://github.com/alisuli27/cme434-land-valuation> (2026-12-05: history cleaned of the one
+      listing reference, full-history scan for İlan No / URL / Ada-Parsel = 0 hits; the old repo with that commit is kept
+      private as `cme434-land-valuation-private`)
 - [x] Fixes: Sentinel-2 RGB covers the whole area; land-cover shares clamped to 0–1
 - [x] District-centre point corrected to the OSM location of Kartepe Belediyesi (was ~2 km off)
 - [x] Preliminary pipeline run on 46 real listings (2026-12-01): all 20 environmental features populated (no NaN),
@@ -65,6 +67,8 @@ building, has no title deed, or cannot be located. Excluded listings are kept wi
   - 30 m land value grid: 312,639 cells, median 5,333 TL/m² for the reference parcel (konut, 1,100 m², emsal 0.30);
     mahalle price index written
 - [x] App checked on the real data: all 10 pages load without errors, shows model v2 / 307 listings; 14 tests pass
+- [x] Model + public outputs committed (no İlan No / URL); app **deployed** on Streamlit Community Cloud:
+      <https://cme434-kartepe-land-value.streamlit.app> (Python 3.12, branch `main`); all 10 pages checked online
 
 ## 🔄 In progress
 
@@ -73,9 +77,6 @@ building, has no title deed, or cannot be located. Excluded listings are kept wi
 ## ⏳ Left
 
 - [ ] Ahmed Aldergham: commits from his own GitHub account (contribution history is graded)
-- [ ] Deploy the app on Streamlit Community Cloud (the host needs the model + public outputs: `data/models/`,
-      `data/outputs/`, `data/public/` are not in git yet — commit them, never `data/raw/` or `data/private/`),
-      put the URL in `config.yaml` and README
-- [ ] Make the repo public, create release v1.0.0, Zenodo DOI + badge in README
+- [ ] Create release v1.0.0 on GitHub, Zenodo DOI + badge in README (and `zenodo_doi` in `config.yaml`)
 - [ ] Write the report (cover page, all sections, private appendix with İlan No / URL)
 - [ ] Final check: no demo data, names + supervisor in report, repo and app
