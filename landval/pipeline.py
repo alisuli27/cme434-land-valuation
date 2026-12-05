@@ -72,7 +72,7 @@ def write_data_dictionary(cfg: dict, engine: FeatureEngine, path: Path) -> None:
         ("gabari / gabari_m", "m", "Maximum building height from the listing; NaN if 'Serbest' or not given"),
         ("tapu_durumu", "category", "Title deed status: mustakil, hisseli, kat_irtifaki, diger"),
         ("kimden", "category", "Seller type: sahibinden (owner) or emlak (agency / company / bank)"),
-        ("latitude, longitude", "degrees (WGS84)", "Parcel centroid taken from the listing map"),
+        ("latitude, longitude", "degrees (WGS84)", "Parcel centre from TKGM Parsel Sorgu (searched by mahalle + Ada/Parsel, deed area checked)"),
         ("x, y", f"m ({cfg['crs']})", "Projected coordinates of the parcel centroid"),
         ("unit_tl_m2", "TL/m2", "LABEL: fiyat_tl / m2"),
         ("imar_<class>", "0/1", "One-hot encoding of imar_durumu"),

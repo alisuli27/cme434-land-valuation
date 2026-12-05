@@ -66,17 +66,29 @@ building, has no title deed, or cannot be located. Excluded listings are kept wi
   - SHAP top drivers: imar = tarla, night lights, parcel area, distance to school, MNDWI (water/lake), distance to rail station
   - 30 m land value grid: 312,639 cells, median 5,333 TL/m² for the reference parcel (konut, 1,100 m², emsal 0.30);
     mahalle price index written
+- [x] Release **v1.0.0** on GitHub, archived on Zenodo with both members as authors and the supervisor as
+      contributor: DOI **10.5281/zenodo.24874706** (all versions) / 10.5281/zenodo.24874707 (v1.0.0); badge in
+      README, DOI in `config.yaml` (shown in the app footer)
+- [x] Final check (2026-12-05): 14 tests pass; no demo data and no `data/raw` / `data/private` / `data/uploads`
+      files in git; full-history scan for İlan No / URL / Ada-Parsel = 0 hits; names, student numbers and
+      supervisor in README, report, `.zenodo.json`, `CITATION.cff` and on every app page; data dictionary corrected
+      (coordinates come from TKGM Parsel Sorgu, not a listing map)
 - [x] App checked on the real data: all 10 pages load without errors, shows model v2 / 307 listings; 14 tests pass
 - [x] Model + public outputs committed (no İlan No / URL); app **deployed** on Streamlit Community Cloud:
       <https://cme434-kartepe-land-value.streamlit.app> (Python 3.12, branch `main`); all 10 pages checked online
 
 ## 🔄 In progress
 
-- [ ] Report writing (template in `report/REPORT_TEMPLATE.md`)
+- [ ] Report: **first DRAFT written** (2026-12-05) in `report/REPORT_TEMPLATE.md` from the real results, figures and
+      tables — Ali and Ahmed must review and rewrite it in their own words and resolve the 16 `[TODO]` / `[CHECK]` marks
 
 ## ⏳ Left
 
 - [ ] Ahmed Aldergham: commits from his own GitHub account (contribution history is graded)
-- [ ] Create release v1.0.0 on GitHub, Zenodo DOI + badge in README (and `zenodo_doi` in `config.yaml`)
-- [ ] Write the report (cover page, all sections, private appendix with İlan No / URL)
-- [ ] Final check: no demo data, names + supervisor in report, repo and app
+- [ ] Report TODOs: location map, Sentinel-2 screenshot (image date 2026-09-12), population of Kartepe, related-work
+      references, 10 app screenshots, LISA interpretation check, own discussion, Appendix B (contributions)
+- [ ] Appendix A (İlan No / İlan Tarihi / URL from `data/private/report_appendix_listings.csv`) — only in the
+      submitted Word/PDF, never in the repository
+- [ ] Convert the report to Word/PDF and submit by 20 December 2026
+- [ ] Optional: after the final report and Ahmed's commits, publish release v1.0.1 so Zenodo archives the final state
+      (the all-versions DOI 10.5281/zenodo.24874706 always points to the newest release)
