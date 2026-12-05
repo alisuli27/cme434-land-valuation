@@ -31,8 +31,8 @@ study_area:
   # schools/hospitals just outside the district are still found.
   osm_margin_m: 5000
   # Listing collection window (state it in the report)
-  collection_start: "2026-10-20"
-  collection_end: "2026-12-15"
+  collection_start: "2026-12-01"
+  collection_end: "2026-12-05"
 
 # Projected CRS used for all distances, buffers and the prediction grid.
 # Kartepe lies at ~30.0-30.2 E, i.e. on the western edge of UTM zone 36N.

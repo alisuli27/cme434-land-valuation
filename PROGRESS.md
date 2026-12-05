@@ -1,26 +1,26 @@
 # Project progress — CME434 Land Parcel Valuation (Kartepe, Kocaeli)
 
-Deadline: **20 December 2026** · Last updated: 2026-12-04
+Deadline: **20 December 2026** · Last updated: 2026-12-05
 
 <!-- listings:start -->
-## Listings: 238 / 300
+## Listings: 307 / 300
 
-`███████████████░░░░░` 79.3 %
+`████████████████████` 102.3 %
 
 | Status | Count |
 |---|---|
-| Valid (complete, passes validation) | 238 |
+| Valid (complete, passes validation) | 307 |
 | Waiting for coordinates | 0 |
 | Failing validation | 0 |
-| Excluded (ambiguous / unusable, kept in `excluded.csv`) | 104 |
-| **Total reviewed** | **342** |
+| Excluded (ambiguous / unusable, kept in `excluded.csv`) | 112 |
+| **Total reviewed** | **419** |
 
-İmar mix: konut 107, tarla 57, villa 32, sanayi 16, ticari_konut 11, bag_bahce 8, ticari 6, diger 1  
+İmar mix: konut 129, tarla 73, villa 50, sanayi 17, ticari_konut 15, bag_bahce 12, ticari 9, diger 2  
 Mahalle covered: 35 · Listing dates: 08.12.2025 – 04.12.2026
 
 | Coordinate source (listings in the sheet) | Count |
 |---|---|
-| TKGM Parsel Sorgu (Ada/Parsel, area verified) | 238 |
+| TKGM Parsel Sorgu (Ada/Parsel, area verified) | 307 |
 | Listing map | 0 |
 <!-- listings:end -->
 
@@ -54,17 +54,28 @@ building, has no title deed, or cannot be located. Excluded listings are kept wi
 - [x] District-centre point corrected to the OSM location of Kartepe Belediyesi (was ~2 km off)
 - [x] Preliminary pipeline run on 46 real listings (2026-12-01): all 20 environmental features populated (no NaN),
       Moran's I = 0.298 (p = 0.002), fast models R² ≈ 0.46 (XGBoost). Too few points yet — rerun at 300.
+- [x] Listing collection finished (2026-12-05): **307 valid** listings, all located via TKGM Parsel Sorgu (area checked),
+      112 excluded with a reason; collection window set in `config.yaml` to 2026-12-01 – 2026-12-05
+- [x] Full pipeline on the 307 real listings (2026-12-05, full hyper-parameter grids):
+  - dataset: 307/307 valid, 0 rejected, 37 features, no missing layers; unit price median 9,533 TL/m² (425 – 47,555)
+  - Global Moran's I (log TL/m², KNN k=8) = **0.662** (z = 25.08, p = 0.001); LISA: 76 HH, 57 LL, 4 LH, 1 HL, 169 n.s.
+  - spatial block CV (1500 m blocks, 5-fold): **LightGBM R² = 0.536** (RMSE 4,657 TL/m², MAE 2,605, MAPE 33.9 %, R² on log = 0.775),
+    RandomForest 0.534, XGBoost 0.528 → saved as model **v2** in the registry (v1 = RF on 118 listings, R² 0.434)
+  - SHAP top drivers: imar = tarla, night lights, parcel area, distance to school, MNDWI (water/lake), distance to rail station
+  - 30 m land value grid: 312,639 cells, median 5,333 TL/m² for the reference parcel (konut, 1,100 m², emsal 0.30);
+    mahalle price index written
+- [x] App checked on the real data: all 10 pages load without errors, shows model v2 / 307 listings; 14 tests pass
 
 ## 🔄 In progress
 
-- [ ] Manual listing collection: **238 / 300** (paste listing text → extracted into the sheet)
+- [ ] Report writing (template in `report/REPORT_TEMPLATE.md`)
 
 ## ⏳ Left
 
-- [ ] Reach ≥ 300 valid listings with coordinates; set real `collection_start` / `collection_end` in `config.yaml`
-- [ ] Run the pipeline on real data: dataset → Moran's I / LISA → models + SHAP → land value grid
 - [ ] Ahmed Aldergham: commits from his own GitHub account (contribution history is graded)
-- [ ] Deploy the app on Streamlit Community Cloud, put the URL in `config.yaml` and README
+- [ ] Deploy the app on Streamlit Community Cloud (the host needs the model + public outputs: `data/models/`,
+      `data/outputs/`, `data/public/` are not in git yet — commit them, never `data/raw/` or `data/private/`),
+      put the URL in `config.yaml` and README
 - [ ] Make the repo public, create release v1.0.0, Zenodo DOI + badge in README
 - [ ] Write the report (cover page, all sections, private appendix with İlan No / URL)
 - [ ] Final check: no demo data, names + supervisor in report, repo and app
