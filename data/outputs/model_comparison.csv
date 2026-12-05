@@ -1,0 +1,4 @@
+model,r2,rmse,mae,mape,r2_log,r2_fold_std,n_folds,best_params
+LightGBM,0.5358450042706928,4656.747410199538,2605.0235090087526,33.94044207889182,0.7751672218629043,0.18822056769714984,5,"{""n_estimators"": 300, ""num_leaves"": 31, ""learning_rate"": 0.03, ""min_child_samples"": 10, ""subsample"": 0.8, ""colsample_bytree"": 0.8}"
+RandomForest,0.5344424135377377,4663.778018519436,2601.931780387224,33.135294550255736,0.7749596362534469,0.19990901379715018,5,"{""n_estimators"": 600, ""max_depth"": null, ""min_samples_leaf"": 3, ""max_features"": 0.6}"
+XGBoost,0.5277667697468384,4697.096031057904,2619.4363256931297,33.41447836330382,0.7752555712955138,0.21150741419586183,5,"{""n_estimators"": 300, ""max_depth"": 5, ""learning_rate"": 0.03, ""min_child_weight"": 5, ""subsample"": 0.8, ""colsample_bytree"": 0.8}"

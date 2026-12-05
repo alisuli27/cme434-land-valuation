@@ -1,0 +1,5 @@
+| model        |    r2 |     rmse |      mae |   mape |   r2_log |   r2_fold_std | best_params                                                                                                                        |
+|:-------------|------:|---------:|---------:|-------:|---------:|--------------:|:-----------------------------------------------------------------------------------------------------------------------------------|
+| LightGBM     | 0.536 | 4656.747 | 2605.024 | 33.940 |    0.775 |         0.188 | {"n_estimators": 300, "num_leaves": 31, "learning_rate": 0.03, "min_child_samples": 10, "subsample": 0.8, "colsample_bytree": 0.8} |
+| RandomForest | 0.534 | 4663.778 | 2601.932 | 33.135 |    0.775 |         0.200 | {"n_estimators": 600, "max_depth": null, "min_samples_leaf": 3, "max_features": 0.6}                                               |
+| XGBoost      | 0.528 | 4697.096 | 2619.436 | 33.414 |    0.775 |         0.212 | {"n_estimators": 300, "max_depth": 5, "learning_rate": 0.03, "min_child_weight": 5, "subsample": 0.8, "colsample_bytree": 0.8}     |

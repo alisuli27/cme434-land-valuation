@@ -1,0 +1,53 @@
+{
+  "current": "v2",
+  "versions": [
+    {
+      "version": "v1",
+      "created": "2026-12-01T23:39:40",
+      "file": "model_v1.joblib",
+      "model_name": "RandomForest",
+      "params": {
+        "n_estimators": 600,
+        "max_depth": 14,
+        "min_samples_leaf": 1,
+        "max_features": 0.6
+      },
+      "metrics": {
+        "r2": 0.4338224883026113,
+        "rmse": 5268.405569986346,
+        "mae": 3032.550331768468,
+        "mape": 41.95087555865472,
+        "r2_log": 0.6908935853693894,
+        "r2_fold_std": 0.31589078480059885,
+        "n_folds": 5
+      },
+      "n_samples": 118,
+      "notes": "initial training"
+    },
+    {
+      "version": "v2",
+      "created": "2026-12-05T22:43:04",
+      "file": "model_v2.joblib",
+      "model_name": "LightGBM",
+      "params": {
+        "n_estimators": 300,
+        "num_leaves": 31,
+        "learning_rate": 0.03,
+        "min_child_samples": 10,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8
+      },
+      "metrics": {
+        "r2": 0.5358450042706928,
+        "rmse": 4656.747410199538,
+        "mae": 2605.0235090087526,
+        "mape": 33.94044207889182,
+        "r2_log": 0.7751672218629043,
+        "r2_fold_std": 0.18822056769714984,
+        "n_folds": 5
+      },
+      "n_samples": 307,
+      "notes": "initial training"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "variable": "log(unit_tl_m2)",
+  "weights": "KNN k=8, row-standardised",
+  "morans_I": 0.6621461439553223,
+  "expected_I": -0.0032679738562091504,
+  "z_sim": 25.076821677514772,
+  "p_sim": 0.001,
+  "permutations": 999,
+  "lisa_counts": {
+    "Not significant": 169,
+    "HH (high-high)": 76,
+    "LL (low-low)": 57,
+    "LH (low-high)": 4,
+    "HL (high-low)": 1
+  }
+}

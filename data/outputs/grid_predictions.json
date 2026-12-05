@@ -1,0 +1,16 @@
+{
+  "model_version": "v2",
+  "model_name": "LightGBM",
+  "created": "2026-12-05T22:47:09",
+  "reference_parcel": {
+    "imar_durumu": "konut",
+    "tapu_durumu": "mustakil",
+    "kimden": "emlak",
+    "m2": 1100.0,
+    "emsal": 0.3,
+    "gabari": 6.5
+  },
+  "median_tl_m2": 5333.3368900821615,
+  "resolution_m": 30,
+  "n_cells": 312639
+}

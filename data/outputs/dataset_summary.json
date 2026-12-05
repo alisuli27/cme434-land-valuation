@@ -1,0 +1,28 @@
+{
+  "n_raw": 307,
+  "n_valid": 307,
+  "date_min": "2025-12-08 00:00:00",
+  "date_max": "2026-12-04 00:00:00",
+  "unit_tl_m2": {
+    "count": 307.0,
+    "mean": 9784.0,
+    "std": 6846.4,
+    "min": 425.3,
+    "25%": 4576.7,
+    "50%": 9533.3,
+    "75%": 13581.4,
+    "max": 47555.1
+  },
+  "imar_counts": {
+    "konut": 129,
+    "tarla": 73,
+    "villa": 50,
+    "sanayi": 17,
+    "ticari_konut": 15,
+    "bag_bahce": 12,
+    "ticari": 9,
+    "diger": 2
+  },
+  "n_features": 37,
+  "missing_layers": []
+}
